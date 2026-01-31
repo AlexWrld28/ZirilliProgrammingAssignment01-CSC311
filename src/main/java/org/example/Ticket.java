@@ -35,17 +35,27 @@ public abstract class Ticket {
 
     public int estimateResolutionHours() {
         // TODO #1a
-        return -1;
+        int base = (6 - priority) * 2 + daysOpen;
+        return Math.max(1, base);
     }
 
     public int estimateResolutionHours(int complexityFactor) {
         // TODO #1b
-        return -1;
+        int base = (6 - priority) * 2 + daysOpen;
+        return Math.max(1, base * complexityFactor);
+
     }
 
     public int estimateResolutionHours(int complexityFactor, int afterHoursPenalty) {
         // TODO #1c
-        return -1;
+        int base = (6 - priority) * 2 + daysOpen;
+
+        // Clamp provided ranges
+        complexityFactor = Math.max(1, complexityFactor)
+        afterHoursPenalty = Math.max(0, afterHoursPenalty);
+
+        // Apply formula and resturn result
+        return Math.max(1, base * complexityFactor + afterHoursPenalty);
     }
 
     @Override
